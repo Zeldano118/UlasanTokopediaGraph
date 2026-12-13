@@ -98,10 +98,10 @@ Kalau muncul tiga baris "tersambung" dan "jalan", berarti aman.
 ### 6. Jalankan `notebooks/00_setup.ipynb`
 
 1. Buka notebook, pilih kernel: **Select Kernel → Python Environments → Python 3.x**.
-2. Pastikan `JALANKAN_LLM = False`. Label LLM sudah ada di `data/label_llm.csv`, jadi tidak perlu memanggil API lagi.
-3. Klik **Run All**. Cukup sekali per laptop.
+2. Pastikan `TES_LLM = False` dan `JALANKAN_LLM = False`. Label LLM sudah ada di `data/label_llm.csv`, jadi tidak perlu memanggil API lagi.
+3. Klik **Run All**. Cukup sekali per laptop, sekitar 3–5 menit.
 
-Kalau berhasil, graf di laptop kamu isinya sama dengan punya anggota lain:
+Kalau berhasil, cell terakhir menampilkan angka ini. Angkanya harus sama persis di laptop semua anggota:
 
 | Node | Jumlah |
 |---|---|
@@ -110,6 +110,14 @@ Kalau berhasil, graf di laptop kamu isinya sama dengan punya anggota lain:
 | Toko | 856 |
 | Produk | 5.521 |
 | Ulasan | 65.543 |
+
+| Relasi | Jumlah |
+|---|---|
+| MENJUAL | 5.521 |
+| KATEGORI | 5.521 |
+| PUNYA_ASPEK | 27.211 |
+| UNTUK | 65.543 |
+| MENYEBUT | 107.486 |
 
 ### 7. Kerjakan notebook masing-masing
 
@@ -166,6 +174,20 @@ Semua anggota pakai nama yang sama persis supaya kode bisa digabung.
 | `(Ulasan)-[:MENYEBUT]->(Aspek)` | `sentimen` (positif/netral/negatif), `sumber` (kamus/llm) |
 | `(Produk)-[:PUNYA_ASPEK]->(Aspek)` | `positif`, `netral`, `negatif`, `total` |
 
+**Index**
+
+| Nama | Untuk |
+|---|---|
+| `produk_nama` | full-text search nama produk (tahan salah ketik, pakai `~`) |
+| `toko_nama` | full-text search nama toko |
+
+Contoh pemakaian:
+
+```
+CALL db.index.fulltext.queryNodes("produk_nama", "telor~ kampung~") YIELD node, score
+RETURN node.nama, score LIMIT 5
+```
+
 **Aspek**
 
 | Aspek | Contoh yang dibahas |
@@ -191,11 +213,11 @@ Semua anggota pakai nama yang sama persis supaya kode bisa digabung.
 
 | File | Dikerjakan oleh |
 |---|---|
-| `utils.py`, `00_setup.ipynb` | Orang 1 |
-| `01_local_search.ipynb` | Orang 1 |
+| `utils.py`, `00_setup.ipynb` | Zeldano Shan Oeffie (5026231118), Ijan, Adit |
+| `01_local_search.ipynb` | Zeldano Shan Oeffie (5026231118) |
 | `02_global_search.ipynb` | Orang 2 |
 | `03_fastrp_mirip.ipynb` | Orang 3 |
-| `app.py` | Bersama |
+| `app.py` | Zeldano Shan Oeffie (5026231118), Ijan, Adit |
 
 ## Kalau ada masalah
 
@@ -207,3 +229,4 @@ Semua anggota pakai nama yang sama persis supaya kode bisa digabung.
 | Gagal konek ke Neo4j | Cek instance sudah Start, password di `.env` benar |
 | `Unknown function gds...` | Plugin GDS belum terpasang di instance |
 | Error model OpenAI | Cek `MODEL_JAWAB` dan `MODEL_LABEL` di `.env` sama dengan `.env.example` |
+| Graf di Neo4j Browser tidak ada garisnya | Pakai `RETURN jalur` (path), bukan `RETURN p, u, a` |
