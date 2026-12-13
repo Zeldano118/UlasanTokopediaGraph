@@ -1,0 +1,8 @@
+neo4j
+openai
+pandas
+python-dotenv
+kagglehub
+streamlit
+pyvis
+ipykernel
