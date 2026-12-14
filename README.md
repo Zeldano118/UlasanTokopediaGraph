@@ -8,6 +8,8 @@ Contoh pertanyaan:
 - "Aspek apa yang paling sering dikeluhkan pembeli?"
 - "Carikan produk lain yang mirip dengan produk X."
 
+**Buat anggota tim:** mulai dari [`PANDUAN.md`](PANDUAN.md). Prompt untuk AI ada di [`PROMPT_AI.md`](PROMPT_AI.md).
+
 ## Cara kerjanya
 
 1. Data ulasan dimasukkan ke Neo4j sebagai graf (toko, produk, kategori, ulasan, aspek).
@@ -15,6 +17,14 @@ Contoh pertanyaan:
    - Semua ulasan ditandai pakai kamus kata kunci.
    - Ulasan negatif, netral, dan positif yang ada kata "tapi/kurang/sayang" dicek ulang pakai LLM, karena kamus tidak bisa membaca sentimen per aspek. Hasilnya sudah disimpan di `data/label_llm.csv`.
 3. Waktu ada pertanyaan, sistem mengambil data yang relevan dari graf, lalu LLM menyusun jawaban hanya dari data itu (pola RAG).
+
+Ada tiga cara mencari jawaban:
+
+| Bagian | Untuk pertanyaan | Cara kerja |
+|---|---|---|
+| Local search | Soal produk, toko, atau aspek tertentu | Cari produk lewat full-text index, ambil ringkasan aspek dan kutipan ulasan |
+| Global search | Gambaran besar seluruh data | Louvain mengelompokkan produk, tiap klaster diringkas, ringkasan dipakai untuk menjawab |
+| Produk mirip | Cari produk sejenis | FastRP membuat embedding produk, lalu dicari yang paling mirip |
 
 ## Dataset
 
@@ -30,129 +40,62 @@ Contoh pertanyaan:
 
 ```
 UlasanTokopediaGraph/
-├── notebooks/
+├── notebooks/                   # proses, penjelasan, dan pengujian
 │   ├── 00_setup.ipynb           # bangun graf (cukup sekali per laptop)
 │   ├── 01_local_search.ipynb    # pertanyaan spesifik produk/toko/aspek
 │   ├── 02_global_search.ipynb   # Louvain + ringkasan klaster
 │   └── 03_fastrp_mirip.ipynb    # FastRP + produk mirip
+├── fitur/                       # fungsi final yang dipakai app.py
+│   ├── __init__.py              # file kosong, jangan dihapus
+│   ├── local_search.py          # jawab_local()
+│   ├── global_search.py         # jawab_global()
+│   └── mirip.py                 # cari_mirip()
 ├── data/
 │   └── label_llm.csv            # hasil label aspek dari LLM (jangan dihapus)
 ├── utils.py                     # koneksi Neo4j & OpenAI + fungsi bantu
 ├── app.py                       # tampilan demo (Streamlit)
+├── PANDUAN.md                   # langkah lengkap buat anggota tim
+├── PROMPT_AI.md                 # prompt siap tempel ke AI
 ├── requirements.txt
 └── .env.example
 ```
 
-## Cara pakai (dari nol)
+## Cara pakai
 
-### 1. Siapkan laptop
+Langkah lengkapnya ada di [`PANDUAN.md`](PANDUAN.md). Ringkasnya:
 
-- **Python 3.10 ke atas.** Cek di terminal dengan `py --version`. Kalau `python --version` error tapi `py --version` jalan, pakai `py` untuk semua perintah.
-- **VS Code** dengan ekstensi **Python** dan **Jupyter** (dua-duanya dari Microsoft).
-- **Neo4j Desktop.**
-- **Git** atau **GitHub Desktop**.
+1. Install Python, VS Code (ekstensi Python + Jupyter), Neo4j Desktop, dan GitHub Desktop.
+2. Clone repo, lalu `py -m pip install -r requirements.txt`.
+3. Buat instance Neo4j, pasang plugin Graph Data Science, lalu Start.
+4. Salin `.env.example` jadi `.env`, isi password Neo4j dan API key.
+5. Jalankan `notebooks/00_setup.ipynb` sekali (Run All).
+6. Tes: `py -c "from fitur.local_search import jawab_local; print(jawab_local('gimana packing telur ayam kampung?')['jawaban'])"`
+7. Demo: `streamlit run app.py`
 
-### 2. Buat database Neo4j sendiri
+Angka yang harus muncul setelah Setup:
 
-Tiap anggota pakai Neo4j di laptop masing-masing, bukan punya orang lain.
+| Node | Jumlah | | Relasi | Jumlah |
+|---|---|---|---|---|
+| Kategori | 6 | | MENJUAL | 5.521 |
+| Aspek | 8 | | KATEGORI | 5.521 |
+| Toko | 856 | | PUNYA_ASPEK | 27.211 |
+| Produk | 5.521 | | UNTUK | 65.543 |
+| Ulasan | 65.543 | | MENYEBUT | 107.486 |
 
-1. Buka Neo4j Desktop, buat instance baru (misalnya `ulasan-tokopedia`).
-2. Buat password dan catat.
-3. Klik `...` di instance → **Plugins** → install **Graph Data Science**.
-4. Klik **Start**.
-5. Tes di Query/Browser: `RETURN gds.version();` harus muncul nomor versi.
+## Aturan dua file
 
-### 3. Ambil repo
+Tiap bagian (01, 02, 03) punya dua file:
 
-```
-git clone https://github.com/Zeldano118/UlasanTokopediaGraph.git
-```
+| File | Isi | Untuk apa |
+|---|---|---|
+| `notebooks/0X_nama.ipynb` | Fungsi + penjelasan + cell tes + output | Eksplorasi, pengujian, presentasi alur |
+| `fitur/nama.py` | Fungsi final saja, tanpa cell tes | Dipakai oleh `app.py` |
 
-Atau lewat GitHub Desktop: **File → Clone repository**.
+`app.py` tidak bisa membaca notebook, jadi fungsi final disalin ke file `.py`. Kalau fungsinya diubah, ubah di kedua tempat. Contohnya ada di `notebooks/01_local_search.ipynb` dan `fitur/local_search.py`.
 
-### 4. Install library
+## Kontrak
 
-Dari folder repo:
-
-```
-py -m pip install -r requirements.txt
-```
-
-### 5. Isi file `.env`
-
-1. Salin `.env.example`, beri nama `.env`.
-2. Isi `NEO4J_PASSWORD` dengan password Neo4j kamu sendiri.
-3. Isi `OPENAI_API_KEY` dengan key yang dibagikan lewat chat pribadi.
-4. Bagian lain biarkan seperti di `.env.example`.
-
-File `.env` tidak ikut ter-push (sudah diatur di `.gitignore`). Jangan pernah tempel API key di file lain.
-
-Tes koneksi dari terminal:
-
-```
-py -c "from utils import cek_koneksi; cek_koneksi()"
-```
-
-Kalau muncul tiga baris "tersambung" dan "jalan", berarti aman.
-
-### 6. Jalankan `notebooks/00_setup.ipynb`
-
-1. Buka notebook, pilih kernel: **Select Kernel → Python Environments → Python 3.x**.
-2. Pastikan `TES_LLM = False` dan `JALANKAN_LLM = False`. Label LLM sudah ada di `data/label_llm.csv`, jadi tidak perlu memanggil API lagi.
-3. Klik **Run All**. Cukup sekali per laptop, sekitar 3–5 menit.
-
-Kalau berhasil, cell terakhir menampilkan angka ini. Angkanya harus sama persis di laptop semua anggota:
-
-| Node | Jumlah |
-|---|---|
-| Kategori | 6 |
-| Aspek | 8 |
-| Toko | 856 |
-| Produk | 5.521 |
-| Ulasan | 65.543 |
-
-| Relasi | Jumlah |
-|---|---|
-| MENJUAL | 5.521 |
-| KATEGORI | 5.521 |
-| PUNYA_ASPEK | 27.211 |
-| UNTUK | 65.543 |
-| MENYEBUT | 107.486 |
-
-### 7. Kerjakan notebook masing-masing
-
-Lihat tabel pembagian tugas di bawah. Semua notebook memakai fungsi dari `utils.py`:
-
-```python
-import sys
-sys.path.append("..")
-from utils import jalankan_query, tanya_llm
-```
-
-### 8. Demo
-
-Dari folder utama repo:
-
-```
-streamlit run app.py
-```
-
-Browser akan terbuka di `localhost:8501`.
-
-## Kerja bareng
-
-- **Tiap orang punya Neo4j sendiri.** Laptop anggota lain tidak perlu menyala, dan semua bisa kerja di waktu yang sama.
-- **API key OpenAI dipakai bertiga**, dengan batas pemakaian $3 untuk semua. Tes seperlunya, jangan jalankan cell yang memanggil LLM berulang-ulang tanpa alasan.
-- **Alur Git:**
-  1. `pull` dulu sebelum mulai kerja.
-  2. Edit file milik sendiri saja.
-  3. Jalankan notebook dan simpan, supaya output-nya ikut tersimpan.
-  4. `pull` lagi, baru `commit` dan `push`.
-- **File bersama** (`utils.py`, `00_setup.ipynb`, `README.md`) hanya diubah oleh pemegangnya. Kalau perlu perubahan, kabari dulu di grup.
-
-## Kontrak graf
-
-Semua anggota pakai nama yang sama persis supaya kode bisa digabung.
+### Graf
 
 **Node**
 
@@ -160,7 +103,7 @@ Semua anggota pakai nama yang sama persis supaya kode bisa digabung.
 |---|---|
 | `Kategori` | `nama` |
 | `Toko` | `id`, `nama` |
-| `Produk` | `id`, `nama`, `harga`, `terjual`, `url` |
+| `Produk` | `id`, `nama`, `harga`, `terjual`, `url`, `klaster` (dari 02), `embedding` (dari 03) |
 | `Ulasan` | `id`, `teks`, `rating`, `sentimen`, `tanggal` |
 | `Aspek` | `nama` |
 
@@ -181,14 +124,9 @@ Semua anggota pakai nama yang sama persis supaya kode bisa digabung.
 | `produk_nama` | full-text search nama produk (tahan salah ketik, pakai `~`) |
 | `toko_nama` | full-text search nama toko |
 
-Contoh pemakaian:
+Selain properti `klaster` dan `embedding` di node Produk, isi graf tidak boleh diubah.
 
-```
-CALL db.index.fulltext.queryNodes("produk_nama", "telor~ kampung~") YIELD node, score
-RETURN node.nama, score LIMIT 5
-```
-
-**Aspek**
+### Aspek
 
 | Aspek | Contoh yang dibahas |
 |---|---|
@@ -201,13 +139,24 @@ RETURN node.nama, score LIMIT 5
 | kesesuaian | sesuai pesanan/foto, ukuran, warna |
 | rasa | rasa, aroma, kesegaran (khusus Makanan & Minuman dan Kesehatan) |
 
-**Fungsi akhir tiap notebook** (dipanggil oleh `app.py`)
+### Fungsi akhir (dipanggil `app.py`)
 
-| Notebook | Fungsi | Hasil |
+| Bagian | Fungsi | Hasil |
 |---|---|---|
-| 01 | `jawab_local(pertanyaan)` | `jawaban`, `produk`, `kutipan`, `graf` |
+| 01 | `jawab_local(pertanyaan)` | `jawaban`, `produk`, `kutipan`, `graf`, `info` |
 | 02 | `jawab_global(pertanyaan)` | `jawaban`, `klaster`, `graf` |
 | 03 | `cari_mirip(nama_produk, k=5)` | `jawaban`, `produk_mirip`, `graf` |
+
+Format `graf` sama untuk semua bagian:
+
+```python
+{
+    "node": [{"id": "produk_123", "label": "Telur Ayam Kampung", "jenis": "Produk"}],
+    "relasi": [{"dari": "toko_indofarm", "ke": "produk_123", "label": "MENJUAL"}]
+}
+```
+
+`jenis` pakai: `Produk`, `Toko`, `Aspek`, `Ulasan`, `Kategori`, atau `Klaster`.
 
 ## Pembagian tugas
 
@@ -215,18 +164,12 @@ RETURN node.nama, score LIMIT 5
 |---|---|
 | `utils.py`, `00_setup.ipynb` | Zeldano Shan Oeffie (5026231118), Ijan, Adit |
 | `01_local_search.ipynb` | Zeldano Shan Oeffie (5026231118) |
-| `02_global_search.ipynb` | Orang 2 |
-| `03_fastrp_mirip.ipynb` | Orang 3 |
+| `02_global_search.ipynb` | Ijan |
+| `03_fastrp_mirip.ipynb` | Adit |
 | `app.py` | Zeldano Shan Oeffie (5026231118), Ijan, Adit |
 
-## Kalau ada masalah
+## Keterbatasan
 
-| Masalah | Solusi |
-|---|---|
-| `python` tidak dikenali | Pakai `py` |
-| Notebook tidak jalan / minta kernel | Select Kernel → Python Environments → pilih Python 3.x |
-| `ModuleNotFoundError: utils` | Pastikan cell awal ada `sys.path.append("..")` |
-| Gagal konek ke Neo4j | Cek instance sudah Start, password di `.env` benar |
-| `Unknown function gds...` | Plugin GDS belum terpasang di instance |
-| Error model OpenAI | Cek `MODEL_JAWAB` dan `MODEL_LABEL` di `.env` sama dengan `.env.example` |
-| Graf di Neo4j Browser tidak ada garisnya | Pakai `RETURN jalur` (path), bukan `RETURN p, u, a` |
+- Label sentimen dasar diturunkan dari rating, jadi ulasan bintang 5 yang berisi keluhan kecil bisa terbaca positif (sebagian sudah dikoreksi lewat LLM).
+- Data keluhan sedikit (sekitar 2,4% ulasan), jadi beberapa jawaban soal keluhan berdasar pada jumlah ulasan yang kecil.
+- Kategori di dataset tidak selalu rapi, misalnya beberapa produk pembersih masuk kategori Elektronik.
