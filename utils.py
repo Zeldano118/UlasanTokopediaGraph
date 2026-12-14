@@ -16,8 +16,12 @@ NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
 MODEL_JAWAB = os.getenv("MODEL_JAWAB", "gpt-4.1-mini")
 MODEL_LABEL = os.getenv("MODEL_LABEL", "gpt-5.4-nano")
 
-# buka koneksi ke Neo4j dan OpenAI
-driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
+# buka koneksi ke Neo4j (peringatan dari server dimatikan biar output bersih) dan OpenAI
+driver = GraphDatabase.driver(
+    NEO4J_URI,
+    auth=(NEO4J_USER, NEO4J_PASSWORD),
+    notifications_min_severity="OFF",
+)
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 
