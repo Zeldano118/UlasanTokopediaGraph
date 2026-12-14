@@ -1,0 +1,23 @@
+# Tema app: terang, hijau, tanpa gradasi
+[theme]
+base = "light"
+primaryColor = "#1E7A46"
+backgroundColor = "#FAFAF7"
+secondaryBackgroundColor = "#F1F4EE"
+textColor = "#1F2620"
+borderColor = "#E3E6DF"
+baseRadius = "medium"
+showSidebarBorder = true
+font = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+
+# Warna sidebar
+[theme.sidebar]
+backgroundColor = "#F1F4EE"
+
+# Sembunyikan menu Deploy biar bersih pas demo
+[client]
+toolbarMode = "minimal"
+
+# Matikan pengiriman data pemakaian ke Streamlit
+[browser]
+gatherUsageStats = false
