@@ -54,6 +54,8 @@ UlasanTokopediaGraph/
 │   └── label_llm.csv            # hasil label aspek dari LLM (jangan dihapus)
 ├── utils.py                     # koneksi Neo4j & OpenAI + fungsi bantu
 ├── app.py                       # tampilan demo (Streamlit)
+├── .streamlit/
+│   └── config.toml              # tema app (warna, font)
 ├── PANDUAN.md                   # langkah lengkap buat anggota tim
 ├── PROMPT_AI.md                 # prompt siap tempel ke AI
 ├── requirements.txt
@@ -70,7 +72,7 @@ Langkah lengkapnya ada di [`PANDUAN.md`](PANDUAN.md). Ringkasnya:
 4. Salin `.env.example` jadi `.env`, isi password Neo4j dan API key.
 5. Jalankan `notebooks/00_setup.ipynb` sekali (Run All).
 6. Tes: `py -c "from fitur.local_search import jawab_local; print(jawab_local('gimana packing telur ayam kampung?')['jawaban'])"`
-7. Demo: `streamlit run app.py`
+7. Jalankan app (lihat bagian berikutnya).
 
 Angka yang harus muncul setelah Setup:
 
@@ -81,6 +83,34 @@ Angka yang harus muncul setelah Setup:
 | Toko | 856 | | PUNYA_ASPEK | 27.211 |
 | Produk | 5.521 | | UNTUK | 65.543 |
 | Ulasan | 65.543 | | MENYEBUT | 107.486 |
+
+## Menjalankan app
+
+1. Buka Neo4j Desktop, lalu Start instance `ulasan-tokopedia`.
+2. Di terminal, masuk ke folder utama repo, lalu jalankan:
+   ```
+   py -m streamlit run app.py
+   ```
+3. Browser akan terbuka di `http://localhost:8501`. Kalau tidak terbuka sendiri, buka alamat itu secara manual.
+4. Kalau Streamlit menanyakan email saat pertama kali dijalankan, tekan Enter saja.
+
+Selama terminal masih jalan, perubahan di `app.py` cukup disimpan, lalu tekan **R** di browser. Untuk menghentikan app, tekan `Ctrl + C` di terminal.
+
+Di app ada tiga mode:
+
+| Mode | Fungsi yang dipanggil | File |
+|---|---|---|
+| Tanya produk | `jawab_local(pertanyaan)` | `fitur/local_search.py` |
+| Ringkasan umum | `jawab_global(pertanyaan)` | `fitur/global_search.py` |
+| Produk mirip | `cari_mirip(nama_produk)` | `fitur/mirip.py` |
+
+Mode yang filenya belum ada di repo tampil "belum tersedia". Mode itu akan aktif sendiri begitu file-nya masuk, **asal nama file dan nama fungsinya persis seperti tabel di atas**.
+
+Tiap jawaban menampilkan:
+- jawaban dari LLM,
+- kutipan ulasan sebagai bukti (bintang, toko, pujian atau keluhan),
+- graf yang dipakai untuk menjawab (bisa digeser, di-zoom, diklik, dan disaring per jenis node),
+- langkah sistem menjawab, dari memahami pertanyaan sampai menyusun jawaban.
 
 ## Aturan dua file
 
