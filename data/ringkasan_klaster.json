@@ -1,0 +1,758 @@
+[
+ {
+  "id": 1,
+  "jumlah_produk": 1003,
+  "kategori": [
+   {
+    "nama": "Makanan & Minuman",
+    "produk": 973
+   },
+   {
+    "nama": "Kesehatan",
+    "produk": 23
+   },
+   {
+    "nama": "Pertukangan",
+    "produk": 7
+   }
+  ],
+  "toko": [
+   {
+    "nama": "ferryfish",
+    "produk": 66
+   },
+   {
+    "nama": "tukangsayurberkarya",
+    "produk": 66
+   },
+   {
+    "nama": "wingsofficial",
+    "produk": 60
+   }
+  ],
+  "aspek": [
+   {
+    "aspek": "pengiriman",
+    "positif": 7146,
+    "negatif": 258,
+    "total": 7475,
+    "persen_positif": 95.6,
+    "persen_negatif": 3.5
+   },
+   {
+    "aspek": "rasa",
+    "positif": 5605,
+    "negatif": 139,
+    "total": 5802,
+    "persen_positif": 96.6,
+    "persen_negatif": 2.4
+   },
+   {
+    "aspek": "pelayanan",
+    "positif": 4878,
+    "negatif": 134,
+    "total": 5029,
+    "persen_positif": 97.0,
+    "persen_negatif": 2.7
+   },
+   {
+    "aspek": "kemasan",
+    "positif": 4595,
+    "negatif": 319,
+    "total": 4984,
+    "persen_positif": 92.2,
+    "persen_negatif": 6.4
+   },
+   {
+    "aspek": "kesesuaian",
+    "positif": 3506,
+    "negatif": 270,
+    "total": 3840,
+    "persen_positif": 91.3,
+    "persen_negatif": 7.0
+   },
+   {
+    "aspek": "kualitas",
+    "positif": 3135,
+    "negatif": 500,
+    "total": 3765,
+    "persen_positif": 83.3,
+    "persen_negatif": 13.3
+   },
+   {
+    "aspek": "harga",
+    "positif": 1513,
+    "negatif": 73,
+    "total": 1622,
+    "persen_positif": 93.3,
+    "persen_negatif": 4.5
+   },
+   {
+    "aspek": "fungsi",
+    "positif": 246,
+    "negatif": 35,
+    "total": 366,
+    "persen_positif": 67.2,
+    "persen_negatif": 9.6
+   }
+  ],
+  "aspek_keluhan_terbanyak": "kualitas",
+  "contoh_keluhan": [
+   {
+    "produk": "Telur Puyuh (Matang) - 30 Butir",
+    "teks": "dikirimnya hanya dengan plastik jd banyak yg pecah"
+   },
+   {
+    "produk": "CABAI / CABE RAWITT MERAH [100g]",
+    "teks": "Banyak yg berair... kurang segar"
+   },
+   {
+    "produk": "PureGreen Organic Rice Beras Organik White Long Grain 1 kg",
+    "teks": "Bagus tp kirimnya lama. Expired deket"
+   },
+   {
+    "produk": "Telur Puyuh (Matang) - 30 Butir",
+    "teks": "Telur banyak yg pecah2, ampe rusak gak bisa dikonsumsi"
+   },
+   {
+    "produk": "Timun Lokal / Cucumber / sayuran ketimun super fresh (Kemasan 1 Kg)",
+    "teks": "Hari ini sangat kecewa mangganya kecil2 masih muda2 .jagungnya tua.buah naga kecil2.jagung putrenya sdh coklat 😪😪"
+   },
+   {
+    "produk": "King's Fisher Tuna In Canned- Daging Tuna Kaleng 170g",
+    "teks": "Barang sesuai pesanan cuma beberapa kaleng penyok jd hrs pakai bubble pack, thanks ya gan..."
+   }
+  ],
+  "ringkasan": "Klaster produk Tokopedia ini didominasi oleh kategori Makanan & Minuman dengan 973 produk dan toko terbesar seperti ferryfish, tukangsayurberkarya, serta wingsofficial. Aspek yang paling dipuji adalah pelayanan dengan 97.0% ulasan positif, sedangkan aspek yang paling banyak dikeluhkan adalah kualitas dengan 13.3% ulasan negatif. Contoh keluhan umum terkait kualitas meliputi produk pecah, kurang segar, dan kondisi produk yang tidak sesuai harapan."
+ },
+ {
+  "id": 2,
+  "jumlah_produk": 978,
+  "kategori": [
+   {
+    "nama": "Pertukangan",
+    "produk": 910
+   },
+   {
+    "nama": "Elektronik",
+    "produk": 45
+   },
+   {
+    "nama": "Kesehatan",
+    "produk": 7
+   }
+  ],
+  "toko": [
+   {
+    "nama": "stahlwerkwelding",
+    "produk": 77
+   },
+   {
+    "nama": "bintang-teknik-toko",
+    "produk": 48
+   },
+   {
+    "nama": "pbasmi",
+    "produk": 47
+   }
+  ],
+  "aspek": [
+   {
+    "aspek": "kesesuaian",
+    "positif": 4032,
+    "negatif": 146,
+    "total": 4212,
+    "persen_positif": 95.7,
+    "persen_negatif": 3.5
+   },
+   {
+    "aspek": "pengiriman",
+    "positif": 3299,
+    "negatif": 101,
+    "total": 3429,
+    "persen_positif": 96.2,
+    "persen_negatif": 2.9
+   },
+   {
+    "aspek": "pelayanan",
+    "positif": 2747,
+    "negatif": 65,
+    "total": 2818,
+    "persen_positif": 97.5,
+    "persen_negatif": 2.3
+   },
+   {
+    "aspek": "kualitas",
+    "positif": 2412,
+    "negatif": 183,
+    "total": 2676,
+    "persen_positif": 90.1,
+    "persen_negatif": 6.8
+   },
+   {
+    "aspek": "kemasan",
+    "positif": 1785,
+    "negatif": 100,
+    "total": 1906,
+    "persen_positif": 93.7,
+    "persen_negatif": 5.2
+   },
+   {
+    "aspek": "fungsi",
+    "positif": 1045,
+    "negatif": 141,
+    "total": 1278,
+    "persen_positif": 81.8,
+    "persen_negatif": 11.0
+   },
+   {
+    "aspek": "harga",
+    "positif": 572,
+    "negatif": 22,
+    "total": 620,
+    "persen_positif": 92.3,
+    "persen_negatif": 3.5
+   },
+   {
+    "aspek": "rasa",
+    "positif": 2,
+    "negatif": 0,
+    "total": 4,
+    "persen_positif": 50.0,
+    "persen_negatif": 0.0
+   }
+  ],
+  "aspek_keluhan_terbanyak": "kualitas",
+  "contoh_keluhan": [
+   {
+    "produk": "Walkie talkie Dual Band HT SPC SH20 1800mAh",
+    "teks": "Barang sudah diterima dgn baik tapi tidak ada CD sofwarenya tolong di kirim dong kecewa banget thanks"
+   },
+   {
+    "produk": "EVENT DESK / BOOTH PORTABLE PVC / STAND / MEJA JUALAN",
+    "teks": "Pengiriman cepat, barang ada yang pecah padahal packing bagus."
+   },
+   {
+    "produk": "V tec Tabung Gambar Drafting Arrow Tube Panah Case Quiver Archery 8 CM",
+    "teks": "Barang sesuai pesanan, tp bhnnya agak tipis..ya sesuai harganya.."
+   },
+   {
+    "produk": "Concrete Moulding CM 39 A 500 Gram dan B 500 Gram",
+    "teks": "Jadinya keras banged. Kayak bukan silicon. Pake pewarna resin bisa. Ga pake pewarna jadi transparant tapi banyak keliatan buble."
+   },
+   {
+    "produk": "IDEAL H500-105 Semprotan Air 500 ml (Hand Sprayer)",
+    "teks": "Sesuai pesanan tp botol dua2nya penyok d satu sisi"
+   },
+   {
+    "produk": "Durable Cairan Tikus Mobil Rat Repellent Rumah / Gudang",
+    "teks": "Puas tapi semprotan kurang bagus, jadi saat nyemprot malah ada air meleber keluar dr tutup."
+   }
+  ],
+  "ringkasan": "Klaster produk ini didominasi oleh kategori Pertukangan dengan toko utama seperti stahlwerkwelding dan bintang-teknik-toko. Aspek yang paling dipuji adalah pelayanan dengan tingkat kepuasan 97,5%. Sementara itu, aspek kualitas menjadi keluhan terbanyak dengan 183 keluhan negatif atau 6,8%, contohnya barang yang diterima rusak atau material yang tidak sesuai harapan."
+ },
+ {
+  "id": 3,
+  "jumlah_produk": 958,
+  "kategori": [
+   {
+    "nama": "Kesehatan",
+    "produk": 867
+   },
+   {
+    "nama": "Handphone & Tablet",
+    "produk": 63
+   },
+   {
+    "nama": "Makanan & Minuman",
+    "produk": 18
+   }
+  ],
+  "toko": [
+   {
+    "nama": "ipenxiaomipartshop",
+    "produk": 61
+   },
+   {
+    "nama": "enesisofficial",
+    "produk": 53
+   },
+   {
+    "nama": "caplangofficial",
+    "produk": 37
+   }
+  ],
+  "aspek": [
+   {
+    "aspek": "pengiriman",
+    "positif": 3294,
+    "negatif": 134,
+    "total": 3454,
+    "persen_positif": 95.4,
+    "persen_negatif": 3.9
+   },
+   {
+    "aspek": "kemasan",
+    "positif": 2284,
+    "negatif": 128,
+    "total": 2447,
+    "persen_positif": 93.3,
+    "persen_negatif": 5.2
+   },
+   {
+    "aspek": "kesesuaian",
+    "positif": 2280,
+    "negatif": 70,
+    "total": 2367,
+    "persen_positif": 96.3,
+    "persen_negatif": 3.0
+   },
+   {
+    "aspek": "pelayanan",
+    "positif": 2237,
+    "negatif": 33,
+    "total": 2282,
+    "persen_positif": 98.0,
+    "persen_negatif": 1.4
+   },
+   {
+    "aspek": "kualitas",
+    "positif": 1563,
+    "negatif": 80,
+    "total": 1687,
+    "persen_positif": 92.6,
+    "persen_negatif": 4.7
+   },
+   {
+    "aspek": "rasa",
+    "positif": 1059,
+    "negatif": 20,
+    "total": 1109,
+    "persen_positif": 95.5,
+    "persen_negatif": 1.8
+   },
+   {
+    "aspek": "harga",
+    "positif": 730,
+    "negatif": 45,
+    "total": 797,
+    "persen_positif": 91.6,
+    "persen_negatif": 5.6
+   },
+   {
+    "aspek": "fungsi",
+    "positif": 382,
+    "negatif": 35,
+    "total": 475,
+    "persen_positif": 80.4,
+    "persen_negatif": 7.4
+   }
+  ],
+  "aspek_keluhan_terbanyak": "pengiriman",
+  "contoh_keluhan": [
+   {
+    "produk": "Happy Green ORGANIC Peppermint Essential Oil (10 ml) - Minyak Mint",
+    "teks": "walaupun ekspedisi nya luamaaaa tp seller nya helpful dan communicative , will definitely shop here again, thx sis"
+   },
+   {
+    "produk": "Antis Spray Timun 4x55 Ml & Force Magic Lemon Pop Art 600Ml",
+    "teks": "Terima kasih seller barang sampai dengan aman dibungkus pakai buble wrap, cuma agak lama aja sampenya 5hari yaa namanya juga gratis ongkir hehe."
+   },
+   {
+    "produk": "AKURAT STRIP DETEKSI DINI KEHAMILAN",
+    "teks": "fast respon, packing rapih, cuma lama dikurirnya pakai\"si cepat\", malah lbh cpt pakai kurir \"anter aja\" padahal sama sama gratis ongkir."
+   },
+   {
+    "produk": "Faceshield Kacamata Face Shield Nagita Murah Grosir Masker Anti Virus",
+    "teks": "Orderannya ok,, Sesuai pesanan, cuma pengiriman nya lambat, tak tau ntah nyangkut di mana dulu,,,"
+   },
+   {
+    "produk": "Happy Green Bergamot Essential Oil (30 ml) - Minyak Bergamot ASLI",
+    "teks": "bagus, bergamotnya ok, tp pengiriman kali ini agak lama"
+   },
+   {
+    "produk": "Sensi Mask Headloop Dus Isi 50 Masker",
+    "teks": "barang bagus, tapi ngirimnya molor"
+   }
+  ],
+  "ringkasan": "Klaster produk Tokopedia ini didominasi kategori Kesehatan dengan toko utama ipenxiaomipartshop, enesisofficial, dan caplangofficial. Aspek pelayanan mendapat pujian tertinggi dengan 98.0% ulasan positif, sementara aspek pengiriman paling banyak dikeluhkan dengan 3.9% ulasan negatif karena pengiriman sering terlambat. Contoh keluhan mengungkapkan pesanan aman dan kemasan rapih, tetapi waktu pengiriman yang lama menjadi masalah utama bagi pembeli."
+ },
+ {
+  "id": 4,
+  "jumlah_produk": 955,
+  "kategori": [
+   {
+    "nama": "Olahraga",
+    "produk": 946
+   },
+   {
+    "nama": "Pertukangan",
+    "produk": 4
+   },
+   {
+    "nama": "Makanan & Minuman",
+    "produk": 3
+   }
+  ],
+  "toko": [
+   {
+    "nama": "astasport",
+    "produk": 54
+   },
+   {
+    "nama": "isak-billiard",
+    "produk": 49
+   },
+   {
+    "nama": "bandarpancing168",
+    "produk": 39
+   }
+  ],
+  "aspek": [
+   {
+    "aspek": "kualitas",
+    "positif": 5815,
+    "negatif": 467,
+    "total": 6447,
+    "persen_positif": 90.2,
+    "persen_negatif": 7.2
+   },
+   {
+    "aspek": "kesesuaian",
+    "positif": 4908,
+    "negatif": 499,
+    "total": 5538,
+    "persen_positif": 88.6,
+    "persen_negatif": 9.0
+   },
+   {
+    "aspek": "pengiriman",
+    "positif": 3684,
+    "negatif": 185,
+    "total": 3915,
+    "persen_positif": 94.1,
+    "persen_negatif": 4.7
+   },
+   {
+    "aspek": "pelayanan",
+    "positif": 2784,
+    "negatif": 133,
+    "total": 2942,
+    "persen_positif": 94.6,
+    "persen_negatif": 4.5
+   },
+   {
+    "aspek": "fungsi",
+    "positif": 1847,
+    "negatif": 258,
+    "total": 2247,
+    "persen_positif": 82.2,
+    "persen_negatif": 11.5
+   },
+   {
+    "aspek": "kemasan",
+    "positif": 1485,
+    "negatif": 140,
+    "total": 1658,
+    "persen_positif": 89.6,
+    "persen_negatif": 8.4
+   },
+   {
+    "aspek": "harga",
+    "positif": 1253,
+    "negatif": 37,
+    "total": 1357,
+    "persen_positif": 92.3,
+    "persen_negatif": 2.7
+   },
+   {
+    "aspek": "rasa",
+    "positif": 18,
+    "negatif": 1,
+    "total": 19,
+    "persen_positif": 94.7,
+    "persen_negatif": 5.3
+   }
+  ],
+  "aspek_keluhan_terbanyak": "kesesuaian",
+  "contoh_keluhan": [
+   {
+    "produk": "Deker Sepatu Roda POWER / Knee Protector POWER / Skate Protector POWER",
+    "teks": "Kirain biru - hitam tnyata biru - putih tp ttp keren buat anak2... thx yah"
+   },
+   {
+    "produk": "YOGA CURVA BLOCK",
+    "teks": "warna sangat gelap. cukup bagus."
+   },
+   {
+    "produk": "Predator Glove SS Gray - S/M - Sarung Tangan Billiard Biliar Skin Pool",
+    "teks": "Respon cepat, packing rapi. Tp warna kok tidak sesuai. Di gambar hitam coklat, tp yg datang hitam abu²."
+   },
+   {
+    "produk": "YOGA STRAP / Yoga BELT / Tali Yoga / D ring Yoga",
+    "teks": "Warna Hijau beda jauh dng foto. Foto hijau army, yg saya terima, lbh terang."
+   },
+   {
+    "produk": "YOGA CURVA BLOCK",
+    "teks": "barang yang dikirim sesuai dengan pesanan, tapi pengiriman yg sangat mengecewakan. Barang blm sampai sudah dibilang diterima oleh kurir ekspedisinya. Begitu barang diterima ternyata bungkusannya sudah"
+   },
+   {
+    "produk": "inline skate sepatu roda power king 111 grosir dan eceran barang impor",
+    "teks": "Produk di paketkan dgn rapi dan tidak ada cacat kualitas barang bagus tp size M nya kecil untuk umur 7 thn sempit ."
+   }
+  ],
+  "ringkasan": "Klaster produk ini didominasi oleh kategori Olahraga dengan toko utama astasport, isak-billiard, dan bandarpancing168. Aspek yang paling dipuji adalah pelayanan dengan 94,6% ulasan positif, sedangkan keluhan terbanyak terkait kesesuaian produk dengan 9,0% ulasan negatif. Contoh keluhan meliputi perbedaan warna produk yang diterima dengan gambar dan ketidaksesuaian ukuran."
+ },
+ {
+  "id": 5,
+  "jumlah_produk": 819,
+  "kategori": [
+   {
+    "nama": "Handphone & Tablet",
+    "produk": 802
+   },
+   {
+    "nama": "Elektronik",
+    "produk": 8
+   },
+   {
+    "nama": "Pertukangan",
+    "produk": 7
+   }
+  ],
+  "toko": [
+   {
+    "nama": "get-wid",
+    "produk": 114
+   },
+   {
+    "nama": "gojali",
+    "produk": 60
+   },
+   {
+    "nama": "nohan",
+    "produk": 40
+   }
+  ],
+  "aspek": [
+   {
+    "aspek": "kualitas",
+    "positif": 2042,
+    "negatif": 83,
+    "total": 2186,
+    "persen_positif": 93.4,
+    "persen_negatif": 3.8
+   },
+   {
+    "aspek": "pengiriman",
+    "positif": 1953,
+    "negatif": 60,
+    "total": 2041,
+    "persen_positif": 95.7,
+    "persen_negatif": 2.9
+   },
+   {
+    "aspek": "pelayanan",
+    "positif": 1941,
+    "negatif": 44,
+    "total": 1998,
+    "persen_positif": 97.1,
+    "persen_negatif": 2.2
+   },
+   {
+    "aspek": "kesesuaian",
+    "positif": 1748,
+    "negatif": 91,
+    "total": 1885,
+    "persen_positif": 92.7,
+    "persen_negatif": 4.8
+   },
+   {
+    "aspek": "kemasan",
+    "positif": 1078,
+    "negatif": 42,
+    "total": 1143,
+    "persen_positif": 94.3,
+    "persen_negatif": 3.7
+   },
+   {
+    "aspek": "fungsi",
+    "positif": 901,
+    "negatif": 130,
+    "total": 1087,
+    "persen_positif": 82.9,
+    "persen_negatif": 12.0
+   },
+   {
+    "aspek": "harga",
+    "positif": 422,
+    "negatif": 29,
+    "total": 478,
+    "persen_positif": 88.3,
+    "persen_negatif": 6.1
+   },
+   {
+    "aspek": "rasa",
+    "positif": 1,
+    "negatif": 0,
+    "total": 1,
+    "persen_positif": 100.0,
+    "persen_negatif": 0.0
+   }
+  ],
+  "aspek_keluhan_terbanyak": "fungsi",
+  "contoh_keluhan": [
+   {
+    "produk": "Sewa Pinjam Wifi Jepang Daily Truly Unlimited Japan Share 10 device",
+    "teks": "Sebenernya pengalamannya buruk. Jadi aku sewa buat 12 hari (29 Mei - 9 June) dimana tg 29 itu aku cm pakai dr jam 22.30 karena landing jam segitu. Tp kenyataannya internetnya ga jalan sp tg 31 Mei. Ud"
+   },
+   {
+    "produk": "Baterai Xiaomi Redmi 4 Prime Redmi 4 Pro BN40 Double IC Protection",
+    "teks": "maaf saya sengaja memberikan ulasan setelah 1bulan brg saya terima agar bisa memberikan review sebenar\"nya tentang produk ini 1. real kapasitas btrei ini adalah 4100mah, untuk daya tahan bahkan lbh ba"
+   },
+   {
+    "produk": "Silikon Case MagSafe Charger Silicone Casing",
+    "teks": "Kurang menempel di magsafe dan membuat magsafe cepat panas, tapi fitur proteksi OK"
+   },
+   {
+    "produk": "Jakemy Repair Opening Tools Mobile Phone Spudger JM-OP019",
+    "teks": "barang bagus. sayangnya gak bisa buat nyukit ban."
+   },
+   {
+    "produk": "Stand Headset Standar Dudukan Headphone Holder",
+    "teks": "dudukannya rada goyang, mungkin memang seperti itu karena disediakan 2 lubang scr horizontal utk disekrup (mungkin), tp untung saja saya ada penjepit jd ga perlu saya lubangi meja saya biar tetap berd"
+   },
+   {
+    "produk": "Dux Ducis Case Compatible for iPad Mini 7 | iPad Mini 6 - DOMO Series Smart Folio Cover Casing",
+    "teks": "Barangnya bagus , tapi ternyata tidak ada fitur auto wake up nya 😌"
+   }
+  ],
+  "ringkasan": "Klaster produk ini didominasi kategori Handphone & Tablet dengan toko utama get-wid, gojali, dan nohan. Aspek yang paling dipuji adalah pelayanan dengan persentase positif 97,1%, sedangkan aspek yang paling banyak dikeluhkan adalah fungsi dengan keluhan negatif mencapai 12,0%. Contoh keluhan terkait fungsi meliputi masalah koneksi internet, kapasitas baterai tidak sesuai, dan fitur produk yang tidak berfungsi maksimal."
+ },
+ {
+  "id": 6,
+  "jumlah_produk": 808,
+  "kategori": [
+   {
+    "nama": "Elektronik",
+    "produk": 716
+   },
+   {
+    "nama": "Handphone & Tablet",
+    "produk": 39
+   },
+   {
+    "nama": "Pertukangan",
+    "produk": 24
+   }
+  ],
+  "toko": [
+   {
+    "nama": "enterelectronic",
+    "produk": 225
+   },
+   {
+    "nama": "duniaelektronikhko",
+    "produk": 87
+   },
+   {
+    "nama": "istana-elektronik",
+    "produk": 65
+   }
+  ],
+  "aspek": [
+   {
+    "aspek": "pengiriman",
+    "positif": 1786,
+    "negatif": 39,
+    "total": 1843,
+    "persen_positif": 96.9,
+    "persen_negatif": 2.1
+   },
+   {
+    "aspek": "pelayanan",
+    "positif": 1701,
+    "negatif": 28,
+    "total": 1731,
+    "persen_positif": 98.3,
+    "persen_negatif": 1.6
+   },
+   {
+    "aspek": "kualitas",
+    "positif": 1352,
+    "negatif": 46,
+    "total": 1416,
+    "persen_positif": 95.5,
+    "persen_negatif": 3.2
+   },
+   {
+    "aspek": "kesesuaian",
+    "positif": 1237,
+    "negatif": 46,
+    "total": 1300,
+    "persen_positif": 95.2,
+    "persen_negatif": 3.5
+   },
+   {
+    "aspek": "kemasan",
+    "positif": 730,
+    "negatif": 35,
+    "total": 775,
+    "persen_positif": 94.2,
+    "persen_negatif": 4.5
+   },
+   {
+    "aspek": "fungsi",
+    "positif": 672,
+    "negatif": 39,
+    "total": 733,
+    "persen_positif": 91.7,
+    "persen_negatif": 5.3
+   },
+   {
+    "aspek": "harga",
+    "positif": 261,
+    "negatif": 14,
+    "total": 284,
+    "persen_positif": 91.9,
+    "persen_negatif": 4.9
+   },
+   {
+    "aspek": "rasa",
+    "positif": 18,
+    "negatif": 0,
+    "total": 18,
+    "persen_positif": 100.0,
+    "persen_negatif": 0.0
+   }
+  ],
+  "aspek_keluhan_terbanyak": "kualitas",
+  "contoh_keluhan": [
+   {
+    "produk": "LG LED TV 43LM5500 - TV LED 43 INCH DIGITAL TV IPS FULLHD 43LM5500PTA",
+    "teks": "Warnanya oke (warm dikit pake mode isf supaya halus juga), suara butuh sedikit disetting dengan menambah bass di equalizer (suara awalnya tipis). Distribusi backlight kurang merata terutama di bagian "
+   },
+   {
+    "produk": "LG LED TV 65SM8100 - SMART TV LED 65 INCH SUHD NANOCELL TV 65SM8100PTA",
+    "teks": "Barangnya bagus, pelayanan toko bagus dan sangat respon terhadap komsumen, barang sebelum dikirim di cek dan dividiokan, akan tetapi jasa pengiriman lalai, sehingga rusak, namun sudah di ajukan klim k"
+   },
+   {
+    "produk": "Krisbow S340 paper shredder Penghancur kertas fungsional uk 9 liter",
+    "teks": "Sebenarnya kerja produknya baik, compact juga, dan bisa menghancurkan CD juga. Hanya saja saat hari kedua barangnya rusak krn penggunaan, seller langsung lempar disuruh ke service center sendiri. Paka"
+   },
+   {
+    "produk": "Dudukan Handphone Stand Holder / Tab / IPAD",
+    "teks": "kaki stand sedikit bengkok packing diperbaiki lagi. tiang stand kurang strong, but good seller. 3 bintang untuk kebaikan respon sellernya."
+   },
+   {
+    "produk": "Mesin fogging asap ruangan mobil disinfektan virus",
+    "teks": "Putaran plastik lepas..sudah di tanya dan direspon janji bakal dikirimi tapi belum juga..jadi nggak terpakai 😑😑😑😑"
+   },
+   {
+    "produk": "KRISBOW MESIN PENGHANCUR KERTAS S215 - HITAM",
+    "teks": "packing tidak aman, jadi rusak dus saat barang tiba"
+   }
+  ],
+  "ringkasan": "Klaster produk ini didominasi oleh kategori Elektronik dengan toko utama enterelectronic. Aspek yang paling dipuji adalah pelayanan dengan persentase positif 98,3%. Keluhan paling banyak terkait kualitas produk mencapai 46 dari 1416 ulasan, seperti kerusakan produk dan ketidaksesuaian fungsi meski respon penjual cukup baik."
+ }
+]
