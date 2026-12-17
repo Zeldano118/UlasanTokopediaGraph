@@ -192,11 +192,11 @@ Format `graf` sama untuk semua bagian:
 
 | File | Dikerjakan oleh |
 |---|---|
-| `utils.py`, `00_setup.ipynb` | Zeldano Shan Oeffie (5026231118), Ijan, Adit |
+| `utils.py`, `00_setup.ipynb` | Zeldano Shan Oeffie (5026231118), Hafizhan Yusra Sulistyo (5026231060), Adit |
 | `01_local_search.ipynb` | Zeldano Shan Oeffie (5026231118) |
-| `02_global_search.ipynb` | Ijan |
+| `02_global_search.ipynb` | Hafizhan Yusra Sulistyo (5026231060) |
 | `03_fastrp_mirip.ipynb` | Adit |
-| `app.py` | Zeldano Shan Oeffie (5026231118), Ijan, Adit |
+| `app.py` | Zeldano Shan Oeffie (5026231118), Hafizhan Yusra Sulistyo (5026231060), Adit |
 
 ## Keterbatasan
 
