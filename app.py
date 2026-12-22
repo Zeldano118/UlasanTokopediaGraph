@@ -115,6 +115,43 @@ st.markdown("""
 .st-key-jalankan button, .st-key-pindah button {background: #1E7A46; color: #FFFFFF; border: 1px solid #1E7A46; border-radius: 8px;}
 .st-key-jalankan button:hover, .st-key-pindah button:hover {background: #18663A; color: #FFFFFF; border-color: #18663A;}
 .st-key-pindah {margin-bottom: .2rem;}
+.st-key-pindah_uji button {background: #FFFFFF; color: #1E7A46; border: 1px solid #1E7A46; border-radius: 8px;}
+.st-key-pindah_uji button:hover {background: #E6F2EA; color: #1E7A46; border-color: #1E7A46;}
+.st-key-jalankan_uji button {background: #1E7A46; color: #FFFFFF; border: 1px solid #1E7A46; border-radius: 8px;}
+.st-key-jalankan_uji button:hover {background: #18663A; color: #FFFFFF; border-color: #18663A;}
+
+/* halaman uji: tabel perbandingan */
+.label-soal {font-family: ui-monospace, monospace; font-size: .78rem; color: #6B7268;}
+.judul-soal {font-size: 1.2rem; font-weight: 600; line-height: 1.4; margin: .2rem 0 .25rem;}
+.kunci-soal {font-size: .85rem; color: #6B7268; margin-bottom: .6rem;}
+.banding {width: 100%; border-collapse: collapse; margin: .4rem 0 .2rem; font-size: .9rem;}
+.banding th {font-size: .78rem; color: #6B7268; font-weight: 500; text-align: left; padding: 0 .5rem .4rem 0;}
+.banding th.gr {color: #1E7A46; font-weight: 600;}
+.banding td {border-top: 1px solid #E3E6DF; padding: .6rem .5rem .6rem 0; vertical-align: top; word-break: break-word;}
+.banding td.ket {color: #6B7268; width: 26%;}
+.banding td.jwb {font-size: 1.02rem;}
+.banding td.jwb.gr {font-weight: 600;}
+.banding td.mono {font-family: ui-monospace, monospace; font-size: .85rem;}
+.bar-token {display: grid; grid-template-columns: 90px 1fr 60px; gap: .45rem .7rem; align-items: center; font-size: .8rem;}
+.bar-token .jalur {height: 12px; background: #EEF0EB;}
+.bar-token .isi {height: 12px;}
+.bar-token .angka {font-family: ui-monospace, monospace; text-align: right;}
+.catatan-uji {font-size: .85rem; color: #3A403A; line-height: 1.6;}
+.kaki-uji {font-family: ui-monospace, monospace; font-size: .75rem; color: #6B7268;
+  border-top: 1px solid #E3E6DF; padding-top: .6rem; margin-top: 1rem;}
+.rekap {width: 100%; border-collapse: collapse; font-size: .85rem;}
+.banding, .rekap {border: none !important; background: transparent !important;}
+.banding tr, .rekap tr {background: transparent !important;}
+.banding th, .banding td, .rekap th, .rekap td {border-left: none !important; border-right: none !important;
+  background: transparent !important;}
+.banding td, .rekap td {font-size: .9rem;}
+.banding th, .rekap th {border-top: none !important;}
+.rekap th {font-size: .75rem; color: #6B7268; font-weight: 500; text-align: left; padding: 0 .6rem .4rem 0;
+  border-bottom: 1px solid #D9DCD5;}
+.rekap td {border-bottom: 1px solid #E3E6DF; padding: .55rem .6rem .55rem 0; vertical-align: top; word-break: break-word;}
+.rekap td.id {font-family: ui-monospace, monospace; color: #6B7268; white-space: nowrap;}
+.rekap td.mono {font-family: ui-monospace, monospace; white-space: nowrap;}
+.angka-besar {font-size: 1.6rem; font-weight: 600; color: #1E7A46; line-height: 1.2;}
 
 /* sidebar: contoh pertanyaan */
 .st-key-contoh {gap: 2px;}
@@ -881,6 +918,189 @@ def halaman_graf(kategori):
                     bagian_graf(graf, "cypher", judul="Hasil sebagai graf", terbuka=True)
 
 
+# ---------- halaman uji ----------
+
+# Tanda benar/salah dengan warna
+def tanda(benar, teks):
+    return f'<span class="{"pujian" if benar else "keluhan"}">{html.escape(str(teks))}</span>'
+
+
+# Tabel perbandingan satu soal: jawaban, nilai, token, lalu bar token dan alasan judge
+def tabel_perbandingan(hasil, bonus):
+    t, g = hasil["tanpa_rag"], hasil["graphrag"]
+    baris = [("Jawaban", f'<td class="jwb">{html.escape(t["jawaban"])}</td>'
+                         f'<td class="jwb gr">{html.escape(g["jawaban"])}</td>')]
+    if bonus:
+        skor_t, skor_g = t["skor_bonus"], g["skor_bonus"]
+        baris.append(("Skor bonus", f'<td>{tanda(skor_t > 0, f"{skor_t:.2f}")}</td>'
+                                    f'<td>{tanda(skor_g > 0, f"{skor_g:.2f}")}</td>'))
+    else:
+        baris.append(("Exact Match", f'<td>{tanda(t["em"] == 1, t["em"])}</td><td>{tanda(g["em"] == 1, g["em"])}</td>'))
+        if t.get("vonis_judge"):
+            baris.append(("Gemini (judge)", f'<td>{tanda(t["vonis_judge"] == "benar", t["vonis_judge"])}</td>'
+                                            f'<td>{tanda(g["vonis_judge"] == "benar", g["vonis_judge"])}</td>'))
+    baris.append(("Token masuk / keluar",
+                  f'<td class="mono">{ribuan(t["token_masuk"])} / {ribuan(t["token_keluar"])}</td>'
+                  f'<td class="mono">{ribuan(g["token_masuk"])} / {ribuan(g["token_keluar"])}</td>'))
+    isi = "".join(f'<tr><td class="ket">{k}</td>{v}</tr>' for k, v in baris)
+    st.markdown(f'<table class="banding"><tr><th></th><th>Tanpa RAG</th><th class="gr">GraphRAG</th></tr>{isi}</table>',
+                unsafe_allow_html=True)
+
+    # bar total token, panjangnya sebanding dengan jumlah token
+    total_t = t["token_masuk"] + t["token_keluar"]
+    total_g = g["token_masuk"] + g["token_keluar"]
+    terbesar = max(total_t, total_g)
+    bar = ""
+    for nama, nilai, warna in [("Tanpa RAG", total_t, "#B9B3A6"), ("GraphRAG", total_g, "#1E7A46")]:
+        bar += (f'<span style="color:#6B7268">{nama}</span><div class="jalur"><div class="isi" '
+                f'style="width:{nilai / terbesar * 100:.1f}%;background:{warna}"></div></div>'
+                f'<span class="angka">{ribuan(nilai)}</span>')
+    kali = f"{total_g / total_t:.1f}".replace(".", ",")
+    persen = f"{(total_g - total_t) / total_t * 100:.0f}"
+    st.markdown(f'<div class="label">Total token</div><div class="bar-token">{bar}</div>'
+                f'<div class="catatan-uji" style="margin-top:.5rem">GraphRAG memakai <b>{kali}× token</b> '
+                f'(+{persen}%), karena ada data graf yang ikut dikirim ke LLM.</div>', unsafe_allow_html=True)
+
+    # alasan judge
+    if t.get("alasan_judge"):
+        st.markdown(f'<div class="label">Alasan judge</div><div class="catatan-uji">'
+                    f'Tanpa RAG: {html.escape(str(t["alasan_judge"]))}<br>'
+                    f'GraphRAG: {html.escape(str(g["alasan_judge"]))}</div>', unsafe_allow_html=True)
+
+
+# Grafik batang berdampingan: tanpa RAG abu-abu, GraphRAG hijau
+def grafik_batang(data, kolom_x, judul_y, batas_y=None, urutan=None):
+    import altair as alt
+    skala_y = alt.Scale(domain=[0, batas_y]) if batas_y else alt.Undefined
+    grafik = alt.Chart(data).mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3).encode(
+        x=alt.X(f"{kolom_x}:N", title=None, sort=urutan or "ascending", axis=alt.Axis(labelAngle=0)),
+        xOffset=alt.XOffset("Konfigurasi:N", sort=["Tanpa RAG", "GraphRAG"]),
+        y=alt.Y("Nilai:Q", title=judul_y, scale=skala_y),
+        color=alt.Color("Konfigurasi:N", sort=["Tanpa RAG", "GraphRAG"],
+                        scale=alt.Scale(domain=["Tanpa RAG", "GraphRAG"], range=["#B9B3A6", "#1E7A46"]),
+                        legend=alt.Legend(title=None, orient="top")),
+        tooltip=[kolom_x, "Konfigurasi", "Nilai"],
+    ).properties(height=260)
+    teks = grafik.mark_text(dy=-8, fontSize=11, color="#3A403A").encode(
+        text=alt.Text("Nilai:Q", format=".2~f"), color=alt.value("#3A403A"))
+    st.altair_chart(grafik + teks, width="stretch")
+
+
+# Ringkasan hasil evaluasi lengkap dari notebook 04 (results/per_question.csv)
+def ringkasan_evaluasi(baca_hasil):
+    hasil = baca_hasil()
+    if hasil.empty:
+        st.markdown('<div class="keterangan">Belum ada hasil. Jalankan notebook 04 dulu.</div>',
+                    unsafe_allow_html=True)
+        return
+
+    nama = {"tanpa_rag": "Tanpa RAG", "graphrag": "GraphRAG"}
+    wajib = hasil[hasil["tipe"] != "bonus"].copy()
+    wajib["Konfigurasi"] = wajib["konfigurasi"].map(nama)
+    wajib["total"] = wajib["token_masuk"] + wajib["token_keluar"]
+
+    # angka utama
+    metrik = wajib.groupby("Konfigurasi").agg(
+        EM=("em", "mean"), Accuracy=("vonis_judge", lambda v: (v == "benar").mean()), Token=("total", "mean"))
+    t, g = metrik.loc["Tanpa RAG"], metrik.loc["GraphRAG"]
+    selisih = (g["Token"] - t["Token"]) / t["Token"] * 100
+    k1, k2, k3 = st.columns(3)
+    k1.markdown(f'<div class="label">EM (tanpa → GraphRAG)</div><div class="angka-besar">'
+                f'{t["EM"]:.1f} → {g["EM"]:.1f}</div>', unsafe_allow_html=True)
+    k2.markdown(f'<div class="label">Accuracy judge</div><div class="angka-besar">'
+                f'{t["Accuracy"]:.1f} → {g["Accuracy"]:.1f}</div>', unsafe_allow_html=True)
+    k3.markdown(f'<div class="label">Rata-rata token</div><div class="angka-besar">'
+                f'+{selisih:.0f}%</div>', unsafe_allow_html=True)
+
+    # grafik em dan accuracy
+    st.markdown('<div class="label">EM dan Accuracy pada 5 soal</div>', unsafe_allow_html=True)
+    data_metrik = metrik[["EM", "Accuracy"]].reset_index().melt(
+        id_vars="Konfigurasi", var_name="Metrik", value_name="Nilai")
+    grafik_batang(data_metrik, "Metrik", "Skor", batas_y=1, urutan=["EM", "Accuracy"])
+
+    # grafik token per soal
+    st.markdown('<div class="label">Total token per soal</div>', unsafe_allow_html=True)
+    data_token = wajib[["id", "Konfigurasi", "total"]].rename(columns={"id": "Soal", "total": "Nilai"})
+    grafik_batang(data_token, "Soal", "Token")
+
+    # tabel per soal: satu baris berisi kunci dan jawaban kedua konfigurasi berdampingan
+    st.markdown('<div class="label">Hasil per soal</div>', unsafe_allow_html=True)
+    isi = ""
+    for id_soal, grup in hasil.groupby("id", sort=False):
+        t = grup[grup["konfigurasi"] == "tanpa_rag"].iloc[0]
+        g = grup[grup["konfigurasi"] == "graphrag"].iloc[0]
+
+        def sel(r):
+            # satu sel jawaban: teks jawaban lalu tanda benar/salah (atau skor untuk soal bonus)
+            jawaban = html.escape(str(r["jawaban_model"]))[:80]
+            if r["tipe"] == "bonus":
+                skor = r["skor_bonus"]
+                return f'{jawaban}<br>{tanda(skor > 0, f"skor {skor:.2f}")}'
+            benar = r["vonis_judge"] == "benar"
+            return f'{jawaban}<br>{tanda(benar, "benar" if benar else "salah")}'
+
+        tot_t = t["token_masuk"] + t["token_keluar"]
+        tot_g = g["token_masuk"] + g["token_keluar"]
+        isi += (f'<tr><td class="id">{id_soal}<br>{html.escape(str(t["tipe"]))}</td>'
+                f'<td>{html.escape(str(t["jawaban_emas"]))}</td><td>{sel(t)}</td><td>{sel(g)}</td>'
+                f'<td class="mono">{ribuan(int(tot_t))} → {ribuan(int(tot_g))}</td></tr>')
+    st.markdown(f'<table class="rekap"><tr><th>Soal</th><th>Kunci</th><th>Tanpa RAG</th>'
+                f'<th style="color:#1E7A46">GraphRAG</th><th>Token</th></tr>{isi}</table>',
+                unsafe_allow_html=True)
+    model = hasil["model"].iloc[0] if "model" in hasil else "-"
+    st.caption(f"Sumber: results/per_question.csv · generator {model}, temperature 0.")
+
+
+# Halaman uji: satu soal dijalankan live, lalu ringkasan hasil evaluasi
+def halaman_uji():
+    from fitur.evaluasi import bandingkan, baca_soal, baca_hasil, MODEL_JUDGE
+
+    st.markdown('<div class="judul">Uji <span>GraphRAG</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="subjudul">Bandingkan jawaban LLM tanpa RAG dan dengan GraphRAG pada soal uji.</div>',
+                unsafe_allow_html=True)
+    st.markdown(f'<div class="statistik">generator {MODEL_JAWAB} · judge {MODEL_JUDGE} · temperature 0</div>',
+                unsafe_allow_html=True)
+
+    tab_live, tab_hasil = st.tabs(["Coba satu soal", "Hasil evaluasi"])
+
+    # tab coba satu soal
+    with tab_live:
+        soal = baca_soal()
+        pilihan = {f'{r.id} · {r.tipe} · {r.fitur}': r.id for r in soal.itertuples()}
+        label = st.selectbox("Soal", list(pilihan), key="pilih_soal")
+        q = soal[soal["id"] == pilihan[label]].iloc[0]
+        bonus = q["tipe"] == "bonus"
+
+        nama_fitur = {"local": "local search", "global": "global search", "mirip": "produk mirip"}
+        st.markdown(f'<div class="label-soal">{q["id"]} · {q["tipe"]} · {nama_fitur.get(q["fitur"], q["fitur"])}</div>'
+                    f'<div class="judul-soal">{html.escape(q["pertanyaan"])}</div>'
+                    f'<div class="kunci-soal">{"Kategori produk asal" if bonus else "Kunci jawaban"} '
+                    f'<span class="pujian">{html.escape(str(q["jawaban_emas"]))}</span> · diambil dari Neo4j dengan query Cypher</div>',
+                    unsafe_allow_html=True)
+        with st.expander("Asal kunci jawaban (query Cypher)"):
+            st.code(q["cypher_kunci"], language="cypher")
+
+        if st.button("Jalankan", key="jalankan_uji"):
+            with st.spinner("Menjalankan tanpa RAG dan GraphRAG, lalu menilai…"):
+                try:
+                    st.session_state.setdefault("hasil_live", {})[q["id"]] = bandingkan(q["id"])
+                except Exception as e:
+                    st.warning(f"Gagal menjalankan soal: {e}")
+
+        hasil = st.session_state.get("hasil_live", {}).get(q["id"])
+        if hasil:
+            tabel_perbandingan(hasil, bonus)
+            st.markdown(f'<div class="kaki-uji">{hasil["graphrag"]["model"]}'
+                        + (f' · judge {hasil["model_judge"]}' if hasil["model_judge"] else "")
+                        + ' · temperature 0</div>', unsafe_allow_html=True)
+            with st.expander("Data graf yang dikirim ke LLM (GraphRAG)"):
+                st.json(hasil["graphrag"]["konteks"], expanded=False)
+
+    # tab hasil evaluasi lengkap
+    with tab_hasil:
+        ringkasan_evaluasi(baca_hasil)
+
+
 # ---------- susunan halaman ----------
 
 # Simpan riwayat, antrean pertanyaan, dan halaman yang sedang dibuka
@@ -897,20 +1117,27 @@ if "mode" in st.session_state:
 
 neo4j_nyala = cek_neo4j()
 di_graf = st.session_state.halaman == "graf"
+di_uji = st.session_state.halaman == "uji"
+di_tanya = st.session_state.halaman == "tanya"
 
 # Sidebar: nama app, tombol pindah halaman, mode, contoh, dan isi graf
 with st.sidebar:
     st.markdown('<p class="nama-app">Tanya Ulasan</p><p class="sub-app">Graph RAG ulasan Tokopedia</p>',
                 unsafe_allow_html=True)
 
-    if st.button("← Kembali ke tanya jawab" if di_graf else "Lihat graf", key="pindah", width="stretch"):
-        st.session_state.halaman = "tanya" if di_graf else "graf"
+    # tombol pindah halaman: tanya jawab, lihat graf, dan uji
+    if st.button("Lihat graf" if di_tanya else "← Kembali ke tanya jawab", key="pindah", width="stretch"):
+        st.session_state.halaman = "graf" if di_tanya else "tanya"
+        st.rerun()
+    lain = "uji" if not di_uji else "graf"
+    if st.button("Uji tanpa RAG vs GraphRAG" if lain == "uji" else "Lihat graf", key="pindah_uji", width="stretch"):
+        st.session_state.halaman = lain
         st.rerun()
 
     tersedia = {m: Path(MODE[m]["file"]).exists() for m in MODE}
     mode = st.session_state.get("mode", "Tanya produk")
 
-    if not di_graf:
+    if di_tanya:
         st.markdown('<div class="judul-bagian">Mode</div>', unsafe_allow_html=True)
         mode = st.radio("Mode", list(MODE), key="mode", label_visibility="collapsed",
                         captions=["" if tersedia[m] else "belum tersedia" for m in MODE])
@@ -936,7 +1163,7 @@ with st.sidebar:
                 "Karena itu keluhan yang sedikit justru paling berharga untuk dibaca."
             )
 
-    if st.session_state.riwayat and not di_graf:
+    if st.session_state.riwayat and di_tanya:
         if st.button("Mulai ulang"):
             st.session_state.riwayat = []
             st.rerun()
@@ -951,6 +1178,11 @@ if not neo4j_nyala:
 # Halaman graf
 if di_graf:
     halaman_graf(kategori)
+    st.stop()
+
+# Halaman uji
+if di_uji:
+    halaman_uji()
     st.stop()
 
 # Halaman tanya jawab: judul
