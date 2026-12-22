@@ -1,0 +1,3 @@
+konfigurasi,EM,Accuracy
+Tanpa RAG (LLM saja),0.0,0.0
+GraphRAG,0.8,0.8
