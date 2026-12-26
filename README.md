@@ -10,7 +10,7 @@ Contoh pertanyaan:
 
 **Buat anggota tim:** mulai dari [`PANDUAN.md`](PANDUAN.md). Prompt untuk AI ada di [`PROMPT_AI.md`](PROMPT_AI.md).
 
-**Video demo:** menyusul (YouTube, Unlisted).
+**Video demo:** https://youtu.be/lh5yeow2j-0.
 
 ## Cara kerjanya
 
